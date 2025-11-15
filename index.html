@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  
+  <meta charset="utf-8" />
+  <title>Language Translator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+  />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.14.305/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="wrapper">
+      <div class="text-input">
+        <textarea
+          spellcheck="false"
+          class="from-text"
+          placeholder="Enter text or upload PDF"
+        ></textarea>
+        <textarea
+          spellcheck="false"
+          readonly
+          class="to-text"
+          placeholder="Translation"
+        ></textarea>
+      </div>
+
+      <ul class="controls">
+        <li class="row from">
+          <div class="icons">
+            <i data-action="from-volume" class="fas fa-volume-up"></i>
+            <i data-action="from-copy" class="fas fa-copy"></i>
+          </div>
+          <select id="from-select"></select>
+        </li>
+
+        <li class="exchange"><i class="fas fa-exchange-alt"></i></li>
+
+        <li class="row to">
+          <select id="to-select"></select>
+          <div class="icons">
+            <i data-action="to-volume" class="fas fa-volume-up"></i>
+            <i data-action="to-copy" class="fas fa-copy"></i>
+          </div>
+        </li>
+      </ul>
+
+      <div style="margin-top: 20px">
+        <input type="file" id="pdf-upload" accept="application/pdf" />
+        <button id="translate-pdf">Translate PDF Text</button>
+        <button id="download-translation">Download Translated Text</button>
+      </div>
+    </div>
+
+    <button id="translate-text-btn">Translate Text</button>
+    <button
+      id="view-history-btn"
+      style="
+        margin-left: 10px;
+        padding: 10px 20px;
+        background: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      "
+    >
+      📋 View History
+    </button>
+    <button
+      id="clear-history-btn"
+      style="
+        margin-left: 10px;
+        padding: 10px 20px;
+        background: #f44336;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      "
+    >
+      🗑️ Clear History
+    </button>
+  </div>
+
+  <!-- History Modal -->
+  <div
+    id="history-modal"
+    style="
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+    "
+  >
+    <div
+      style="
+        background: white;
+        margin: 50px auto;
+        padding: 20px;
+        width: 80%;
+        max-height: 80vh;
+        overflow-y: auto;
+        border-radius: 8px;
+      "
+    >
+      <h2>📜 Translation History</h2>
+      <div id="history-list"></div>
+      <button
+        onclick="document.getElementById('history-modal').style.display='none'"
+        style="
+          margin-top: 20px;
+          padding: 10px 20px;
+          background: #2196f3;
+          color: white;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+        "
+      >
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Script files -->
+  <script src="js/countries.js"></script>
+  <script src="js/java.js"></script>
+  <script src="js/pdf-handler.js"></script>
+  <script src="js/db.js"></script>
+
+ 
+    
+  </script>
+</body>
+</html>
